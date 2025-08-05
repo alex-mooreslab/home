@@ -1,0 +1,7 @@
+*
+!/.bashrc
+!/.gitignore
+!/scripts
+!/scripts/**
+scripts/node_modules
+/.config/starship.toml

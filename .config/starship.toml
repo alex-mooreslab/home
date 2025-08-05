@@ -1,0 +1,377 @@
+[character]
+success_symbol = "[>](bold green)"
+error_symbol = "[x](bold red)"
+vimcmd_symbol = "[<](bold green)"
+
+[git_commit]
+tag_symbol = " tag "
+
+[git_status]
+ahead = ">"
+behind = "<"
+diverged = "<>"
+renamed = "r"
+deleted = "x"
+disabled = true
+
+[aws]
+symbol = "aws "
+
+[azure]
+symbol = "az "
+
+[buf]
+symbol = "buf "
+
+[bun]
+symbol = "bun "
+
+[c]
+symbol = "C "
+
+[cpp]
+symbol = "C++ "
+
+[cobol]
+symbol = "cobol "
+
+[conda]
+symbol = "conda "
+format = "in [$environment]($style) "
+
+[container]
+symbol = "container "
+
+[crystal]
+symbol = "cr "
+
+[cmake]
+symbol = "cmake "
+
+[daml]
+symbol = "daml "
+
+[dart]
+symbol = "dart "
+
+[deno]
+symbol = "deno "
+
+[dotnet]
+symbol = ".NET "
+
+[directory]
+read_only = " READONLY"
+style = "bold fg:#9A348E"
+
+
+[docker_context]
+symbol = "docker "
+
+[elixir]
+symbol = "exs "
+
+[elm]
+symbol = "elm "
+
+[fennel]
+symbol = "fnl "
+
+[fossil_branch]
+symbol = "fossil "
+
+[gcloud]
+symbol = "gcp "
+
+[git_branch]
+format = "on [$symbol$branch]($style) "
+symbol = " "
+
+[gleam]
+symbol = "gleam "
+
+[golang]
+symbol = "go "
+
+[gradle]
+symbol = "gradle "
+
+[guix_shell]
+symbol = "guix "
+
+[haskell]
+symbol = "haskell "
+
+[helm]
+symbol = "helm "
+
+[hg_branch]
+symbol = "hg "
+
+[java]
+symbol = "java "
+
+[julia]
+symbol = "jl "
+
+[kotlin]
+symbol = "kt "
+
+[lua]
+symbol = "lua "
+
+[nodejs]
+symbol = "nodejs "
+
+[memory_usage]
+symbol = "memory "
+
+[meson]
+symbol = "meson "
+
+[nats]
+symbol = "nats "
+
+[nim]
+symbol = "nim "
+
+[nix_shell]
+symbol = "nix "
+
+[ocaml]
+symbol = "ml "
+
+[opa]
+symbol = "opa "
+
+[os.symbols]
+AIX = "aix "
+Alpaquita = "alq "
+AlmaLinux = "alma "
+Alpine = "alp "
+Amazon = "amz "
+Android = "andr "
+Arch = "rch "
+Artix = "atx "
+Bluefin = "blfn "
+CachyOS = "cach "
+CentOS = "cent "
+Debian = "deb "
+DragonFly = "dfbsd "
+Emscripten = "emsc "
+EndeavourOS = "ndev "
+Fedora = "fed "
+FreeBSD = "fbsd "
+Garuda = "garu "
+Gentoo = "gent "
+HardenedBSD = "hbsd "
+Illumos = "lum "
+Kali = "kali "
+Linux = "lnx "
+Mabox = "mbox "
+Macos = "mac "
+Manjaro = "mjo "
+Mariner = "mrn "
+MidnightBSD = "mid "
+Mint = "mint "
+NetBSD = "nbsd "
+NixOS = "nix "
+Nobara = "nbra "
+OpenBSD = "obsd "
+OpenCloudOS = "ocos "
+openEuler = "oeul "
+openSUSE = "osuse "
+OracleLinux = "orac "
+Pop = "pop "
+Raspbian = "rasp "
+Redhat = "rhl "
+RedHatEnterprise = "rhel "
+RockyLinux = "rky "
+Redox = "redox "
+Solus = "sol "
+SUSE = "suse "
+Ubuntu = "ubnt "
+Ultramarine = "ultm "
+Unknown = "unk "
+Uos = "uos "
+Void = "void "
+Windows = "win "
+
+[package]
+symbol = "pkg "
+disabled = true
+
+[perl]
+symbol = "pl "
+
+[php]
+symbol = "php "
+
+[pijul_channel]
+symbol = "pijul "
+
+[pixi]
+symbol = "pixi "
+
+[pulumi]
+symbol = "pulumi "
+
+[purescript]
+symbol = "purs "
+
+[python]
+symbol = "🐍 py "
+
+[quarto]
+symbol = "quarto "
+
+[raku]
+symbol = "raku "
+
+[rlang]
+symbol = "r "
+
+[ruby]
+symbol = "rb "
+
+[rust]
+symbol = "rs "
+
+[scala]
+symbol = "scala "
+
+[spack]
+symbol = "spack "
+
+[solidity]
+symbol = "solidity "
+
+[status]
+symbol = "[x](bold red) "
+
+[sudo]
+symbol = "sudo "
+
+[swift]
+symbol = "swift "
+
+[typst]
+symbol = "typst "
+
+[terraform]
+symbol = "terraform "
+
+[zig]
+symbol = "zig "
+
+# format = """
+# [ ](fg:#000000 bg:#9A348E)\
+# $hostname\
+# $conda\
+# [](fg:#9A348E bg:#DA6671)\
+# $python\
+# [](fg:#DA6671 bg:#FEEF99)\
+# $git_branch\
+# [](fg:#FEEF99 bg:#399FF4)\
+# $directory > 
+# """
+
+# # moore-langgraph on  alex.navarro-labs-54-obfuscation [$!+] is 📦 v0.6.2 via 🐍 v3.11.11 via 🅒 moore_agent_host
+
+# # format = """
+# # [](fg:#000000 bg:#9A348E)\
+# # $os\
+# # $hostname\
+# # $directory\
+# # [](fg:#DA6671 bg:#FEEF99)\
+# # $git_status\
+# # $git_branch\
+# # [](fg:#FEEF99 bg:#399FF4)\
+# # $time\
+# # [ ](fg:#399FF4)\
+# # $c\
+# # $elixir\
+# # $elm\
+# # $golang\
+# # $haskell\
+# # $java\
+# # $julia\
+# # $nodejs\
+# # $nim\
+# # $rust\
+# # $scala\
+# # \n$character
+# # """
+
+# # Disable the blank line at the start of the prompt
+# add_newline = false
+
+# # You can also replace your username with a neat symbol like   or disable this
+# # and use the os module below
+# [username]
+# show_always = true
+# style_user = "bg:#9A348E"
+# style_root = "bg:#9A348E"
+# format = '[ @ $user ]($style)'
+# disabled = false
+
+[hostname]
+ssh_only = true
+format = '⚡SSH '
+disabled = false
+
+# # An alternative to the username module which displays a symbol that
+# # represents the current operating system
+# [os]
+# style = "bg:#9A348E"
+# disabled = true
+
+# [directory]
+# format = " $path"
+# truncation_length = 3
+# truncation_symbol = ""
+
+# # Here is how you can shorten some long paths by text replacement
+# # similar to mapped_locations in Oh My Posh:
+# [directory.substitutions]
+# "Documents" = " "
+# "Downloads" = " "
+# "Music" = " "
+# "Pictures" = " "
+
+# [git_branch]
+# symbol = ""
+# style = "bg:#DA6671"
+# format = '[ $symbol $branch ]($style)'
+
+# [git_status]
+# style = "bg:#DA6671"
+# format = '[ $all_status$ahead_behind]($style)'
+
+# ## SPECIAL:
+
+# [time]
+# disabled = false
+# time_format = "%R"
+# style = "bg:#399FF4"
+# format = '[  $time ]($style)'
+
+
+# ## LANGUAGES:
+
+# [nodejs]
+# symbol = ""
+# format = '[Node $symbol ($version) ]($style)'
+
+# [rust]
+# symbol = ""
+# style = "bg:#86BBD8"
+# format = '[Rust $symbol ($version) ]($style)'
+
+# [conda]
+# format = '[$environment ](bg:#9A348E)'
+
+# [python]
+# symbol = "🐍"
+# style = "bg:#FEEF99 fg:#2a2a2e"
+# format = '[$symbol ($version) ]($style)'
