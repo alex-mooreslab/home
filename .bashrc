@@ -220,13 +220,13 @@ new() {
     # default branch suffix if none provided
     local suffix="${1:-new-branch}"
     # compose your feature‑branch name
-    local newbranch="alex.navarro-labs-${suffix}"
+    local newbranch="alex.navarro-${suffix}"
 
     # --- top‑level repo ---
     git fetch --all
     git checkout main
     git pull origin main
-    git checkout -b "alex.navarro-labs-${1:-new-branch}"
+    git checkout -b "${newbranch}"
 
     # make sure all submodules are initialized
     git submodule update --init --recursive
@@ -329,6 +329,7 @@ status() {
   local RESET='\033[0m'
 
   git submodule foreach --recursive "
+    local_branch=\$(git rev-parse --abbrev-ref HEAD)
     # no changes?
     if [ -z \"\$(git status --porcelain)\" ]; then
       # grab the branch line, strip leading '## '
@@ -344,6 +345,7 @@ status() {
       # show full status if there are changes
       git status
     fi
+    printf \" * on branch %s\n\" \"\$local_branch\"
   "
 
   echo
@@ -359,6 +361,21 @@ status() {
   else
     git status
   fi
+
+  echo " * on branch $(git rev-parse --abbrev-ref HEAD)"
+}
+
+# usage: main
+main() {
+  git submodule foreach --recursive "
+    echo
+    echo '⤷ entering submodule: ' \$path
+    git checkout main
+  "
+
+  git checkout main
+
+  pull
 }
 
 # Usage: squash <target-branch>
@@ -402,6 +419,29 @@ squash() {
   git add .
   git commit -am "Merged branch '$1' (Squashed)"
   git push -u origin "$current"
+}
+
+# Usage: checkout <branch-name>
+checkout() {
+  if [ -z "$1" ]; then
+    echo "Usage: checkout <branch-name>"
+    return 1
+  fi
+
+  local branch_name="$1"
+  git submodule foreach --recursive "
+    echo
+    echo '⤷ entering submodule: ' \$path
+
+    # checkout the specified branch in each submodule
+    git checkout '$branch_name'
+  "
+
+  echo
+  echo "-> Back to main"
+
+  # checkout the specified branch in the superproject
+  git checkout "$branch_name"
 }
 
 # Usage: retag <tag-name> <branch-name>
@@ -500,6 +540,10 @@ alias activate='conda activate mooreplatformbe'
 alias sandbox='sudo chown root chrome-sandbox && sudo chmod 4755 chrome-sandbox'
 alias gti='git'
 
+disable_kvm() {
+  sudo rmmod kvm_intel kvm
+}
+
 # Default Conda environment
 # conda deactivate
 # conda activate moore_agent_host
@@ -515,6 +559,9 @@ export PATH=$PATH:$VCS_HOME/linux/bin
 export EDITOR=code
 export FORCE_COLOR=1
 
+# Mooreslab
+export MOORESLABAI_BACKEND_DIR="$HOME/github/mooreplatformbe/mooreCube"
+
 # alias vcs='vcs -full64'
 # alias vcs='bash /usr/synopsys/vcs/W-2024.09/linux/bin/vcs -full64'
 
@@ -522,3 +569,106 @@ export FORCE_COLOR=1
 eval "$(starship init bash)"
 
 export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
+
+# ########################### #
+#         GOOGLE CLOUD        #
+# ########################### #
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/home/alex-navarro/Downloads/google-cloud-cli-linux-x86_64/google-cloud-sdk/path.bash.inc' ]; then . '/home/alex-navarro/Downloads/google-cloud-cli-linux-x86_64/google-cloud-sdk/path.bash.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/home/alex-navarro/Downloads/google-cloud-cli-linux-x86_64/google-cloud-sdk/completion.bash.inc' ]; then . '/home/alex-navarro/Downloads/google-cloud-cli-linux-x86_64/google-cloud-sdk/completion.bash.inc'; fi
+
+# gcloud config set project summer-presence-424622-b2
+
+# Usage: mcloud
+# Usage: mcloud <command> <args>
+# Usage: mcloud <command> <command2> <args>
+mcloud() {
+  command="${1:-ssh}"
+  command2="${2}"
+  shift  # remove the first argument
+
+  # If command2 is provided, shift again to remove it
+  if [ -n "$command2" ]; then
+    shift
+  fi
+
+  if [ -n "$command2" ]; then
+    echo ">> gcloud compute $command $command2 mooreslabai --zone us-central1-b --project summer-presence-424622-b2 $@"
+    gcloud compute "$command" "$command2" mooreslabai \
+      --zone "us-central1-b" \
+      --project "summer-presence-424622-b2" \
+      "$@"
+  else
+    echo ">> gcloud compute $command mooreslabai --zone us-central1-b --project summer-presence-424622-b2 $@"
+    gcloud compute "$command" mooreslabai \
+      --zone "us-central1-b" \
+      --project "summer-presence-424622-b2" \
+      "$@"
+  fi
+}
+
+gccrestart() {
+  gcloud compute instances stop  mooreslabai --zone us-central1-b
+  gcloud compute instances start mooreslabai --zone us-central1-b
+}
+
+gccsftp() {
+  gcloud compute ssh --zone "us-central1-b" "sftp-server" --project "summer-presence-424622-b2"
+}
+
+gcrhel() {
+  command="${1:-ssh}"
+  command2="${2}"
+  shift  # remove the first argument
+
+  # If command2 is provided, shift again to remove it
+  if [ -n "$command2" ]; then
+    shift
+  fi
+
+  if [ -n "$command2" ]; then
+    echo ">> gcloud compute $command $command2 rhel8 --zone us-central1-b --project summer-presence-424622-b2 $@"
+    gcloud compute "$command" "$command2" rhel8 \
+      --zone "us-central1-b" \
+      --project "summer-presence-424622-b2" \
+      "$@"
+  else
+    echo ">> gcloud compute $command rhel8 --zone us-central1-b --project summer-presence-424622-b2 $@"
+    gcloud compute "$command" rhel8 \
+      --zone "us-central1-b" \
+      --project "summer-presence-424622-b2" \
+      "$@"
+  fi
+}
+
+help() {
+  echo " "
+  echo "/---------------- Git ----------------/"
+  echo "pull <remote = origin> - Pulls all from current branch (including submodules)"
+  echo "push - Pushes all (including submodules)"
+  echo "fetch <remote = origin> - Fetches all (including submodules)"
+  echo "prune - Prunes all local git branches that aren't on the remote anymore"
+  echo "new <branch-name> - Creates a new branch prefix with 'alex.navarro' (including for submodules)"
+  echo "reup <branch> - Merges 'origin/main -X ours' (including submodules)"
+  echo "commit <message> - Commits and pushes (including submodules)"
+  echo "status - Echos a super git status for all (including submodules)"
+  echo "main - Checks out the origin/main branch, pulls the latest (including submodules)"
+  echo "squash <target-branch> - Will squash & merge (with -X ours) on target branch"
+  echo "checkout - Will checkout a given branch (including submodules)"
+  echo "retag <tag> - Forcibly change a github tag to your current commit"
+  echo "releaseNotes <repo name> - Generates release notes for a given repo name in mooreslabaiv1"
+  echo "searchDel <filename> - Searches for all files given a filename or glob, and deletes them"
+  echo "killport <port> - Forcibly kills any process running on the given port"
+  echo " "
+  echo "/---------------- Misc ----------------/"
+  echo "disable_kvm - Disables KVM by removing the kvm_intel and kvm modules"
+  echo "/---------------- Google Cloud ----------------/"
+  echo "mcloud <command = ssh> <command2> <args> - SSH or command into the moorselabai debian VM"
+  echo "gccrestart - Restart the mooreslabai debian VM"
+  echo "gccsftp - SSH into the SFTP VM"
+  echo "gcrhel <command = ssh> <command2> <args> - SSH or command into the RHEL8 VM"
+  echo " "
+}
